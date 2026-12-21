@@ -34,7 +34,7 @@ img,video,svg{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--red-l);outline-offset:3px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:32px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:100;background:#fff;padding:8px 12px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -43,7 +43,7 @@ h2{font-size:clamp(36px,4.6vw,64px)}
 h3{font-size:22px;letter-spacing:-.015em;line-height:1.2}
 em{font-style:normal;color:var(--red)}
 .dark em{color:var(--red-l)}
-.label{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--red)}
+.label{display:inline-flex;align-items:center;gap:10px;font:500 12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--red)}
 .label::before{content:"";width:22px;height:9px;border-left:1px solid currentColor;border-right:1px solid currentColor;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat}
 .dark .label{color:var(--red-l)}
 .hero .label,.band .label{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}.hero .label::before,.band .label::before{color:var(--red-l)}
@@ -402,15 +402,21 @@ footer{background:var(--g950);color:#fff;padding:80px 0 36px;overflow:hidden}
   .tab[aria-selected=true]{background:#fff}.tab[aria-selected=true] b{color:var(--ink)}
 }
 @media(max-width:640px){
-  .wrap{padding:0 18px}
+  .wrap{padding-inline:18px}
   .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
   .hd .btn{display:none}
   .fig{padding-top:36px}.fig .ttl{display:none}
   .drawing{padding:10px 10px 0}.dstat{margin:0 -10px;padding:12px 10px}
   .hero{padding:6px}
-  .hero-in{padding-bottom:40px}
+  .hero-in{padding-top:100px;padding-bottom:28px}
+  /* one line on phones: shorter text, size follows the screen width */
+  .hero .label{font-size:min(11px,2.9vw);letter-spacing:.08em;white-space:nowrap}
+  .xs-hide{display:none}
+  .hero h1{margin:18px 0 20px}
   .hero .btn{width:100%}
-  .hero-bar a{padding:16px 14px;font-size:14px}
+  /* one swipeable row instead of a 2x2 block, so the hero fits small phones */
+  .hero-bar{display:flex;overflow-x:auto;scrollbar-width:none}
+  .hero-bar a:nth-child(n){flex:none;padding:16px 18px;font-size:14px;white-space:nowrap;border-bottom:0;border-right:1px solid rgba(255,255,255,.1)}
   .cross{display:none}
   .brand .wm small{font-size:10.5px}.brand .wm b{font-size:21px}.brand svg{width:32px;height:32px}
   .lang button{min-width:34px;padding:7px 8px}
@@ -476,7 +482,7 @@ footer{background:var(--g950);color:#fff;padding:80px 0 36px;overflow:hidden}
   <video id="hero-video" muted loop playsinline preload="metadata" poster="img/hero-poster.jpg" aria-hidden="true"><source src="img/hero-machining.mp4" type="video/mp4"></video>
   <span class="cross c1" aria-hidden="true"></span><span class="cross c2" aria-hidden="true"></span>
   <div class="wrap hero-in">
-    <span class="label up" data-en="CNC machine shop · Caramagna Piemonte, Italy">Officina CNC · Caramagna Piemonte (CN)</span>
+    <span class="label up" data-en="<span>CNC machine shop · Caramagna Piemonte<span class=xs-hide>, Italy</span></span>"><span>Officina CNC · Caramagna Piemonte<span class="xs-hide"> (CN)</span></span></span>
     <h1 class="up" style="--d:.08s" data-en="Precision you can <em>measure.</em>">Precisione che si <em>misura.</em></h1>
     <p class="lead up" style="--d:.16s" data-en="CNC turning, 3, 4 and 5-axis milling and CAD/CAM programming. Parts made to your drawing, from the first prototype to small batches.">Tornitura CNC, fresatura 3, 4 e 5 assi e programmazione CAD/CAM. Pezzi su disegno, dal primo prototipo alla piccola serie.</p>
     <div class="actions up" style="--d:.24s">
@@ -904,7 +910,7 @@ setLang(lang);
 $("#y").textContent=new Date().getFullYear();
 
 /* ---- header, menu, scrollspy, reveal ---- */
-const hd=$("#hd"),solid=()=>hd.classList.toggle("solid",scrollY>80);solid();addEventListener("scroll",solid,{passive:true});
+const hd=$("#hd"),solid=()=>hd.classList.toggle("solid",scrollY>24);solid();addEventListener("scroll",solid,{passive:true});
 const nav=$("#nav"),bur=$("#burger");
 bur.onclick=()=>bur.setAttribute("aria-expanded",nav.classList.toggle("open"));
 nav.onclick=()=>{nav.classList.remove("open");bur.setAttribute("aria-expanded",false)};
