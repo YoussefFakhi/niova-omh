@@ -266,6 +266,22 @@ header.solid{background:rgba(13,19,21,.86);backdrop-filter:blur(14px);box-shadow
 .acard .link{margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
 
 /* ---------- comparison ---------- */
+/* ---------- machines (datasheet cards) ---------- */
+.mach-sec{background:var(--white)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mcard{display:grid;grid-template-columns:.85fr 1.15fr;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.mcard:hover{transform:translateY(-4px);border-color:var(--g200);box-shadow:0 30px 50px -30px rgba(13,19,21,.28)}
+.mph{position:relative;display:grid;place-items:center;min-height:230px;padding:28px 22px 44px;background-color:var(--g800);background-image:var(--grid-d);background-size:24px 24px;color:var(--g300)}
+.mph svg{width:100%;max-width:230px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mph .acc{stroke:var(--red-l)}
+.mph .soon{position:absolute;left:14px;bottom:14px;font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--g300);border:1px dashed var(--g500);border-radius:999px;padding:6px 10px}
+.mbody{padding:26px 26px 20px}
+.mtype{font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.mbody h3{margin:8px 0 18px}
+.spec div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.spec dt{color:var(--ink2)}
+.spec dd{font-weight:600;text-align:right}
+.tbd{display:inline-block;font:500 11px/1 var(--mono);color:var(--g400);border:1px dashed var(--g300);border-radius:999px;padding:5px 9px;white-space:nowrap}
 .cmp-sec{background:var(--paper2)}
 .cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:16px}
 .cmp th,.cmp td{padding:22px 24px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
@@ -368,7 +384,7 @@ footer{background:var(--g950);color:#fff;padding:80px 0 36px;overflow:hidden}
 @media(max-width:1100px){
   .faq,.cbox,.about-top{grid-template-columns:1fr}
   .faq-l{position:static}
-  .aud,.ct{grid-template-columns:1fr}
+  .aud,.ct,.mgrid{grid-template-columns:1fr}
   .aud{max-width:640px}
   .facts{grid-template-columns:1fr 1fr;row-gap:40px}
   .ft{grid-template-columns:1fr 1fr}
@@ -406,6 +422,7 @@ footer{background:var(--g950);color:#fff;padding:80px 0 36px;overflow:hidden}
   .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
   .hd .btn{display:none}
   .fig{padding-top:36px}.fig .ttl{display:none}
+  .mcard{grid-template-columns:1fr}.mph{min-height:190px}
   .drawing{padding:10px 10px 0}.dstat{margin:0 -10px;padding:12px 10px}
   .hero{padding:6px}
   .hero-in{padding-top:100px;padding-bottom:28px}
@@ -433,7 +450,12 @@ footer{background:var(--g950);color:#fff;padding:80px 0 36px;overflow:hidden}
   .cmp tbody tr:last-child td.us{border-radius:0 0 14px 0}
   .cmp td.us{border-radius:0}
   details p{padding-right:0}
-  .ft{grid-template-columns:1fr}
+  /* footer: link lists side by side, less empty space */
+  footer{padding:56px 0 28px}
+  .ft{grid-template-columns:1fr 1fr;gap:32px 20px}
+  .ft>div:first-child,.ft>div:last-child{grid-column:1/-1}
+  .ft h4{margin-bottom:12px}.ft ul{gap:8px}
+  .giant{margin:36px 0 18px}
   .cbox{border-radius:18px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -463,6 +485,7 @@ footer{background:var(--g950);color:#fff;padding:80px 0 36px;overflow:hidden}
   </a>
   <nav id="nav" aria-label="Principale">
     <a href="#lavorazioni" data-en="Capabilities">Lavorazioni</a>
+    <a href="#macchine" data-en="Machines">Macchine</a>
     <a href="#processo" data-en="Process">Processo</a>
     <a href="#perche" data-en="Why us">Perché noi</a>
     <a href="#faq">FAQ</a>
@@ -656,6 +679,62 @@ footer{background:var(--g950);color:#fff;padding:80px 0 36px;overflow:hidden}
     </svg>
     <span class="ttl">NUOVA OMH · SCHEMA 3+2</span>
   </figure>
+</div></section>
+
+<!-- ============ MACHINES ============ -->
+<!-- To add a machine: copy one <article class="mcard">, change the texts, replace each "da confermare" with the real value,
+     and swap the line drawing for a real photo: <div class="mph"><img src="img/..." alt="..."></div> -->
+<section id="macchine" class="mach-sec"><div class="wrap">
+  <div class="head">
+    <div><span class="label rv" data-en="Machine park">Parco macchine</span><h2 class="rv" style="--d:.06s" data-en="The machines behind <em>every part.</em>">Le macchine dietro <em>ogni pezzo.</em></h2></div>
+    <p class="lead rv" data-en="Turning, multi-axis milling, programming and inspection, all in one workshop.">Tornitura, fresatura multiasse, programmazione e controllo, tutto in un'unica officina.</p>
+  </div>
+  <div class="mgrid">
+    <article class="mcard rv">
+      <div class="mph" aria-hidden="true">
+        <svg viewBox="0 0 240 160"><rect x="20" y="18" width="200" height="118" rx="6"/><rect x="36" y="32" width="116" height="84" rx="4"/><rect x="84" y="32" width="20" height="34"/><path class="acc" d="M94 66v16"/><rect x="56" y="98" width="76" height="8"/><rect x="78" y="84" width="32" height="14"/><rect x="164" y="32" width="42" height="62" rx="3"/><rect x="170" y="38" width="30" height="20"/><circle cx="176" cy="70" r="3"/><circle cx="186" cy="70" r="3"/><circle cx="196" cy="70" r="3"/><path d="M28 136v10h184v-10"/></svg>
+        <span class="soon" data-en="Photo coming soon">Foto in arrivo</span>
+      </div>
+      <div class="mbody">
+        <span class="mtype" data-en="CNC milling">Fresatura CNC</span>
+        <h3 data-en="5-axis machining centre">Centro di lavoro 5 assi</h3>
+        <dl class="spec"><div><dt data-en="Make and model">Marca e modello</dt><dd><span class="tbd" data-en="to be confirmed">da confermare</span></dd></div><div><dt data-en="X / Y / Z travel">Corse X / Y / Z</dt><dd><span class="tbd" data-en="to be confirmed">da confermare</span></dd></div><div><dt data-en="CNC control">Controllo CNC</dt><dd><span class="tbd" data-en="to be confirmed">da confermare</span></dd></div><div><dt data-en="Year">Anno</dt><dd><span class="tbd" data-en="to be confirmed">da confermare</span></dd></div></dl>
+      </div>
+    </article>
+    <article class="mcard rv" style="--d:.08s">
+      <div class="mph" aria-hidden="true">
+        <svg viewBox="0 0 240 160"><rect x="14" y="28" width="212" height="102" rx="6"/><rect x="28" y="42" width="136" height="70" rx="4"/><rect x="40" y="58" width="16" height="36"/><path d="M44 58v-6M52 58v-6M44 94v6M52 94v6"/><rect class="acc" x="56" y="70" width="62" height="12"/><circle cx="136" cy="98" r="10"/><path d="M128 90l-8-8h-6"/><rect x="176" y="42" width="38" height="56" rx="3"/><rect x="182" y="48" width="26" height="18"/><circle cx="188" cy="78" r="3"/><circle cx="200" cy="78" r="3"/><path d="M24 130v10h192v-10"/></svg>
+        <span class="soon" data-en="Photo coming soon">Foto in arrivo</span>
+      </div>
+      <div class="mbody">
+        <span class="mtype" data-en="CNC turning">Tornitura CNC</span>
+        <h3 data-en="CNC lathe">Tornio CNC</h3>
+        <dl class="spec"><div><dt data-en="Make and model">Marca e modello</dt><dd><span class="tbd" data-en="to be confirmed">da confermare</span></dd></div><div><dt data-en="Max turning Ø">Ø max tornibile</dt><dd><span class="tbd" data-en="to be confirmed">da confermare</span></dd></div><div><dt data-en="Max length">Lunghezza max</dt><dd><span class="tbd" data-en="to be confirmed">da confermare</span></dd></div><div><dt data-en="CNC control">Controllo CNC</dt><dd><span class="tbd" data-en="to be confirmed">da confermare</span></dd></div></dl>
+      </div>
+    </article>
+    <article class="mcard rv">
+      <div class="mph" aria-hidden="true">
+        <svg viewBox="0 0 240 160"><rect x="46" y="20" width="148" height="96" rx="6"/><path d="M106 116l-6 22h40l-6-22M90 138h60"/><path class="acc" d="M66 40h108v12H66v12h108v12H66v12h108"/></svg>
+        <span class="soon" data-en="Photo coming soon">Foto in arrivo</span>
+      </div>
+      <div class="mbody">
+        <span class="mtype">CAD/CAM</span>
+        <h3 data-en="CAD/CAM workstation">Postazione CAD/CAM</h3>
+        <dl class="spec"><div><dt data-en="CAD software">Software CAD</dt><dd><span class="tbd" data-en="to be confirmed">da confermare</span></dd></div><div><dt data-en="CAM software">Software CAM</dt><dd><span class="tbd" data-en="to be confirmed">da confermare</span></dd></div><div><dt data-en="Simulation">Simulazione</dt><dd><span class="tbd" data-en="to be confirmed">da confermare</span></dd></div></dl>
+      </div>
+    </article>
+    <article class="mcard rv" style="--d:.08s">
+      <div class="mph" aria-hidden="true">
+        <svg viewBox="0 0 240 160"><rect x="24" y="56" width="192" height="14" rx="2"/><path d="M34 70v52l14-6V70"/><rect x="112" y="48" width="44" height="30" rx="3"/><path d="M122 78v44l14-6V78"/><path class="acc" d="M48 96h74"/><path d="M60 56v6M72 56v6M84 56v6M96 56v6M168 56v6M180 56v6M192 56v6M204 56v6"/></svg>
+        <span class="soon" data-en="Photo coming soon">Foto in arrivo</span>
+      </div>
+      <div class="mbody">
+        <span class="mtype" data-en="Quality">Qualità</span>
+        <h3 data-en="Dimensional inspection">Controllo dimensionale</h3>
+        <dl class="spec"><div><dt data-en="Measuring instruments">Strumenti di misura</dt><dd><span class="tbd" data-en="to be confirmed">da confermare</span></dd></div><div><dt data-en="Inspection reports">Rapporti di collaudo</dt><dd><span class="tbd" data-en="to be confirmed">da confermare</span></dd></div></dl>
+      </div>
+    </article>
+  </div>
 </div></section>
 
 <!-- ============ PROCESS ============ -->
@@ -880,11 +959,11 @@ footer{background:var(--g950);color:#fff;padding:80px 0 36px;overflow:hidden}
       <p data-en="Precision machining to drawing. CNC turning and milling, CAD/CAM, consulting and training.">Lavorazioni meccaniche di precisione su disegno. Tornitura e fresatura CNC, CAD/CAM, consulenza e formazione.</p>
     </div>
     <div><h4 data-en="Capabilities">Lavorazioni</h4><ul><li><a href="#lavorazioni" data-tab="0" data-en="CNC turning">Tornitura CNC</a></li><li><a href="#lavorazioni" data-tab="1" data-en="3·4·5-axis milling">Fresatura 3·4·5 assi</a></li><li><a href="#lavorazioni" data-tab="2">CAD/CAM</a></li><li><a href="#lavorazioni" data-tab="3" data-en="Prototypes">Prototipi</a></li></ul></div>
-    <div><h4 data-en="Company">Azienda</h4><ul><li><a href="#azienda" data-en="About us">Chi siamo</a></li><li><a href="#processo" data-en="Process">Processo</a></li><li><a href="#consulenza" data-en="Consulting &amp; training">Consulenza e formazione</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h4 data-en="Company">Azienda</h4><ul><li><a href="#azienda" data-en="About us">Chi siamo</a></li><li><a href="#macchine" data-en="Machine park">Parco macchine</a></li><li><a href="#processo" data-en="Process">Processo</a></li><li><a href="#consulenza" data-en="Consulting &amp; training">Consulenza e formazione</a></li><li><a href="#faq">FAQ</a></li></ul></div>
     <div><h4 data-en="Contact">Contatti</h4><ul><li><p>Via San Biagio 47/F<br>12030 Caramagna Piemonte (CN)</p></li><li><a href="mailto:nuovaomh@pec.it">nuovaomh@pec.it</a></li></ul></div>
   </div>
   <div class="giant" aria-hidden="true">NUOVA OMH</div>
-  <div class="legal"><span>© <span id="y"></span> Nuova OMH S.r.l. · P.IVA 04043710047 · REA CN-332086</span><span data-en="Precision machining · Made in Italy">Meccanica di precisione · Made in Italy</span></div>
+  <div class="legal"><span>© <span id="y"></span> Nuova OMH S.r.l. · P.IVA 04043710047 · <span style="white-space:nowrap">REA CN-332086</span></span><span data-en="Precision machining · Made in Italy">Meccanica di precisione · Made in Italy</span></div>
 </div></footer>
 
 <script>
