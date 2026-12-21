@@ -897,7 +897,7 @@ const MAIL="info@example.it"; // TODO: owner's real email (used by the contact f
 const tr=$$("[data-en]"), ph=$$("[data-en-ph]");
 tr.forEach(e=>e.dataset.it=e.innerHTML); ph.forEach(e=>e.dataset.itPh=e.placeholder);
 let lang;try{lang=localStorage.getItem("l")}catch(e){}
-lang=lang||(navigator.language.startsWith("it")?"it":"en");
+lang=lang||"it"; // Italian unless the visitor picked EN before
 function setLang(l){
   lang=l;try{localStorage.setItem("l",l)}catch(e){}
   document.documentElement.lang=l;
